@@ -1,0 +1,42 @@
+import React, { useState } from "react";
+
+const data = [
+  { name: "Canberra Massage Centre", category: "Health", phone: "02 6000 1111", address: "Civic, ACT 2601" },
+  { name: "Woden Chinese Restaurant", category: "Food", phone: "02 6000 2222", address: "Woden, ACT 2606" },
+  { name: "Belconnen Medical Clinic", category: "Health", phone: "02 6000 3333", address: "Belconnen, ACT 2617" },
+  { name: "Fyshwick Furniture Outlet", category: "Shopping", phone: "02 6000 4444", address: "Fyshwick, ACT 2609" },
+];
+
+export default function App() {
+  const [query, setQuery] = useState("");
+
+  const results = data.filter(
+    (item) =>
+      item.name.toLowerCase().includes(query.toLowerCase()) ||
+      item.category.toLowerCase().includes(query.toLowerCase()) ||
+      item.address.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="p-6 max-w-xl mx-auto">
+      <h1 className="text-2xl font-bold mb-4">Canberra Yellow Page MVP</h1>
+      <input
+        type="text"
+        placeholder="Search business..."
+        className="border p-2 w-full rounded mb-4"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <ul>
+        {results.map((item, index) => (
+          <li key={index} className="border rounded p-3 mb-2 shadow">
+            <h2 className="font-semibold">{item.name}</h2>
+            <p>{item.category}</p>
+            <p>{item.address}</p>
+            <p>☎ {item.phone}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
